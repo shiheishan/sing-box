@@ -15,6 +15,14 @@ endpoints to a live portal: http://6.6.6.6, reachable while this machine's
 traffic goes through the sing-box server, or `QUOTA_PORTAL=http://host:port`.
 Without inlined data the app fetches it from `/quota/api/page`.
 
+To work without a sing-box server, `./dev-mock.sh` (needs Go too) starts a
+mock portal, `../devserver_test.go` behind the `quotadev` build tag, and
+serves the app against it. The mock runs the real portal code with made-up
+data: 30 days of history, a subscription, two saved nodes, four split
+groups with server outbounds to pick, and live connections that keep
+moving bytes. Node tests answer in 40–240 ms; a server with "down" in its
+name fails. The mock keeps nothing between runs.
+
 - `src/lib/state.svelte.ts`: page data, refresh, theme and language
 - `src/lib/i18n.ts`: the Chinese and English text
 - `src/lib/nq.svelte.ts`, `conns.svelte.ts`, `outbound.svelte.ts`: the
