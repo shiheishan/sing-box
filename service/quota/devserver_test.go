@@ -204,6 +204,15 @@ func TestDevServer(t *testing.T) {
 		{"cp.cloudflare.com", 80, "direct", 0, true},
 		{"api.github.com", 443, "direct", 0, true},
 		{"www.youtube.com", 443, "hk-out", 0, true},
+		{"m.youtube.com", 443, "hk-out", 0, true},
+		{"studio.youtube.com", 443, "hk-out", 0, true},
+		{"rr2---sn-a5mekn6s.googlevideo.com", 443, "hk-out", 0, true},
+		{"api.openai.com", 443, "us-out", 0, true},
+		{"api.anthropic.com", 443, "us-out", 0, true},
+		{"console.anthropic.com", 443, "us-out", 0, true},
+		{"raw.githubusercontent.com", 443, "direct", 0, true},
+		{"avatars.githubusercontent.com", 443, "direct", 0, true},
+		{"codeload.github.com", 443, "direct", 0, true},
 	}
 	var live []net.Conn
 	var rates []int
